@@ -63,34 +63,4 @@ bashmysql -u root -p plateforme_cours < database/plateforme_cours.sql
 bashphp artisan serve
 L'application est accessible sur http://localhost:8000
 
-🗂️ Structure du projet
-cours/
-├── app/
-│   ├── Http/Controllers/
-│   │   ├── AuthController.php       # Connexion / Inscription
-│   │   ├── CoursController.php      # CRUD cours
-│   │   ├── EtudiantController.php   # Dashboard, quiz, certificat
-│   │   └── AdminController.php      # Gestion des comptes
-│   └── Models/
-│       ├── User.php                 # Utilisateur (admin/enseignant/étudiant)
-│       ├── Cours.php                # Cours
-│       ├── Inscription.php          # Inscription d'un étudiant à un cours
-│       ├── Quiz.php                 # Quiz lié à un cours
-│       └── ResultatQuiz.php         # Résultat d'un étudiant à un quiz
-├── database/
-│   ├── migrations/                  # Tables : users, cours, inscriptions, quiz
-│   └── plateforme_cours.sql         # Dump SQL complet
-├── resources/views/
-│   ├── auth/                        # login.blade, register.blade
-│   ├── cours/                       # index, create, edit, show
-│   ├── etudiant/                    # dashboard, quiz, certificat
-│   ├── admin/                       # index, create, edit, show
-│   └── layouts/app.blade.php        # Layout principal
-└── routes/
-    └── web.php                      # Toutes les routes
 
-🔀 Routes principales
-MéthodeURLRôleDescriptionGET/loginTousFormulaire de connexionGET/registerTousFormulaire d'inscriptionGET/coursAuthListe des coursGET/cours/createEnseignant/AdminFormulaire ajout coursPOST/coursEnseignant/AdminEnregistrer un coursGET/cours/{id}/editEnseignant/AdminModifier un coursDELETE/cours/{id}Enseignant/AdminSupprimer un coursGET/etudiant/dashboardÉtudiantTableau de bordPOST/etudiant/sinscrire/{id}ÉtudiantS'inscrire à un coursGET/etudiant/quiz/{id}ÉtudiantPasser un quizGET/etudiant/certificat/{id}ÉtudiantVoir le certificatGET/adminAdminGestion des comptes
-
-👤 Rôles et comptes de test
-RôleEmail exempleMot de passeAccèsAdminadmin@test.compasswordGestion comptes + coursEnseignantprof@test.compasswordCRUD ses coursÉtudiantetudiant@test.compasswordInscription, quiz, certifica
